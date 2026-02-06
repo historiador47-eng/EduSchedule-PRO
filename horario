@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>EduSchedule</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    @media print {
+      aside, header, button { display: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans">
+
+<div class="flex h-screen overflow-hidden">
+
+  <!-- SIDEBAR -->
+  <aside class="w-72 bg-slate-900 text-white flex flex-col shadow-2xl">
+    <div class="p-8 border-b border-slate-800">
+      <h1 class="text-2xl font-black flex items-center gap-3">
+        <div class="bg-blue-600 p-2 rounded-xl">📅</div>
+        EduSchedule<span class="text-blue-500">.</span>
+      </h1>
+    </div>
+
+    <nav class="flex-1 px-4 py-6 space-y-2">
+      <button onclick="showTab('dashboard')" class="nav-btn">Panel General</button>
+      <button onclick="showTab('teachers')" class="nav-btn">Docentes</button>
+      <button onclick="showTab('grades')" class="nav-btn">Grados</button>
+      <button onclick="showTab('rooms')" class="nav-btn">Aulas</button>
+      <button onclick="showTab('assignments')" class="nav-btn">Asignaciones</button>
+      <button onclick="showTab('schedule')" class="nav-btn">Horario</button>
+    </nav>
+
+    <div class="p-6 border-t border-slate-800">
+      <button class="w-full bg-blue-600 py-4 rounded-2xl font-bold">
+        ✨ IA Auto-Arreglar
+      </button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="flex-1 overflow-y-auto">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b px-10 py-6 flex justify-between">
+      <h2 id="pageTitle" class="text-xl font-bold">
+        Panel de Control Institucional
+      </h2>
+      <div class="bg-slate-100 px-4 py-2 rounded-full font-bold text-sm">
+        Administrador
+      </div>
+    </header>
+
+    <!-- CONTENT -->
+    <section class="p-10 max-w-7xl mx-auto">
+
+      <!-- DASHBOARD -->
+      <div id="dashboard" class="tab">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+          <div class="stat-card">Docentes<br><b>3</b></div>
+          <div class="stat-card">Grupos<br><b>3</b></div>
+          <div class="stat-card">Aulas<br><b>3</b></div>
+          <div class="stat-card">Horas<br><b>0</b></div>
+        </div>
+      </div>
+
+      <!-- TEACHERS -->
+      <div id="teachers" class="tab hidden">
+        <h3 class="text-xl font-bold mb-4">Personal Docente</h3>
+        <table class="w-full bg-white rounded-xl shadow">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="p-4 text-left">Nombre</th>
+              <th class="p-4 text-left">Especialidad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t">
+              <td class="p-4">Juan Pérez</td>
+              <td class="p-4">Matemáticas</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- GRADES -->
+      <div id="grades" class="tab hidden">
+        <h3 class="text-xl font-bold">Grados y Grupos</h3>
+      </div>
+
+      <!-- ROOMS -->
+      <div id="rooms" class="tab hidden">
+        <h3 class="text-xl font-bold">Aulas</h3>
+      </div>
+
+      <!-- ASSIGNMENTS -->
+      <div id="assignments" class="tab hidden">
+        <h3 class="text-xl font-bold">Asignaciones Académicas</h3>
+      </div>
+
+      <!-- SCHEDULE -->
+      <div id="schedule" class="tab hidden">
+        <h3 class="text-xl font-bold mb-4">Horario General</h3>
+        <p class="text-slate-500">Vista semanal de clases</p>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<!-- JS -->
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const titles = {
+    dashboard: 'Panel de Control Institucional',
+    teachers: 'Gestión de Docentes',
+    grades: 'Grados y Grupos',
+    rooms: 'Aulas',
+    assignments: 'Asignaciones',
+    schedule: 'Horario General'
+  };
+
+  function showTab(id) {
+    tabs.forEach(t => t.classList.add('hidden'));
+    document.getElementById(id).classList.remove('hidden');
+    document.getElementById('pageTitle').innerText = titles[id];
+  }
+</script>
+
+<!-- UTILS -->
+<style>
+  .nav-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 12px;
+    font-weight: bold;
+  }
+  .nav-btn:hover {
+    background: #1e293b;
+  }
+  .stat-card {
+    background: white;
+    padding: 24px;
+    border-radius: 24px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 10px 25px rgba(0,0,0,.05);
+  }
+</style>
+
+</body>
+</html>
